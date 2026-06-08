@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pokémon Battle Online</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<div id="gba-shell">
+<div id="gba-screen">
+
+  <!-- ══ LOBBY ══════════════════════════════════════════════ -->
+  <div id="screen-lobby" class="screen active">
+    <div class="lobby-title">
+      <span class="pokeball-spin">⚪</span>
+      <span class="line1">BATTLE ONLINE</span>
+      <span class="line2">POKÉMON</span>
+    </div>
+
+    <div class="lobby-box pixel-box">
+      <div class="section-label">SEU NOME</div>
+      <input type="text" id="input-name" class="pixel-input" placeholder="TREINADOR" maxlength="12" />
+
+      <button class="gba-btn gba-btn-red" id="btn-create">▶ CRIAR SALA</button>
+
+      <div class="divider-row">OU</div>
+
+      <div class="section-label">CÓDIGO DA SALA</div>
+      <input type="text" id="input-code" class="pixel-input code-input" placeholder="XXXXX" maxlength="5" />
+      <button class="gba-btn gba-btn-blue" id="btn-join">▶ ENTRAR NA SALA</button>
+    </div>
+  </div>
+
+  <!-- ══ WAITING ════════════════════════════════════════════ -->
+  <div id="screen-waiting" class="screen">
+    <div class="code-display-box pixel-box">
+      <span class="label">CÓDIGO DA SALA</span>
+      <span class="big-code" id="display-code">—</span>
+    </div>
+    <div class="pixel-box" style="padding:14px 20px;text-align:center;max-width:320px;width:100%;">
+      <p class="blinking-cursor">▼ AGUARDANDO OPONENTE...</p>
+      <p style="font-size:6px;color:#484848;margin-top:10px;line-height:1.8;">
+        COMPARTILHE O CÓDIGO<br>COM SEU AMIGO!
+      </p>
+    </div>
+  </div>
+
+  <!-- ══ DRAFT ══════════════════════════════════════════════ -->
+  <div id="screen-draft" class="screen">
+    <div class="draft-top-bar">
+      <span class="title">⚔ ESCOLHA SUA EQUIPE</span>
+      <span class="instruction">SELECIONE 3 CRIATURAS</span>
+    </div>
+
+    <div class="team-preview-bar">
+      <span class="bar-label">EQUIPE:</span>
+      <div class="team-slot-mini" id="slot-0">?</div>
+      <div class="team-slot-mini" id="slot-1">?</div>
+      <div class="team-slot-mini" id="slot-2">?</div>
+      <span class="ready-label" id="ready-status"></span>
+      <div class="confirm-btn-wrap">
+        <button class="gba-btn gba-btn-green" id="btn-confirm-team" disabled>OK</button>
+      </div>
+    </div>
+
+    <div class="creatures-scroll" id="creatures-grid">
+      <!-- populated by JS -->
+    </div>
+  </div>
+
+  <!-- ══ BATTLE ═════════════════════════════════════════════ -->
+  <div id="screen-battle" class="screen">
+
+    <!-- ARENA -->
+    <div class="battle-arena" id="battle-arena">
+      <!-- Platforms -->
+      <div class="platform-enemy"></div>
+      <div class="platform-player"></div>
+
+      <!-- Sprites -->
+      <div class="sprite-enemy" id="sprite-enemy" style="width:96px;height:96px;"></div>
+      <div class="sprite-player" id="sprite-player" style="width:96px;height:96px;"></div>
+
+      <!-- Enemy HUD -->
+      <div class="hud-enemy">
+        <div class="hud-box" id="hud-enemy">
+          <div class="hud-name-row">
+            <span class="hud-name" id="enemy-hud-name">???</span>
+            <span class="hud-level" id="enemy-hud-level">Lv.?</span>
+          </div>
+          <div class="hp-label-row">
+            <span class="hp-tag">HP</span>
+            <div class="hp-track">
+              <div class="hp-fill" id="enemy-hp-fill" style="width:100%;background:var(--hp-green1);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Player HUD -->
+      <div class="hud-player">
+        <div class="hud-box" id="hud-player">
+          <div class="hud-name-row">
+            <span class="hud-name" id="my-hud-name">???</span>
+            <span class="hud-level" id="my-hud-level">Lv.?</span>
+          </div>
+          <div class="hp-label-row">
+            <span class="hp-tag">HP</span>
+            <div class="hp-track">
+              <div class="hp-fill" id="my-hp-fill" style="width:100%;background:var(--hp-green1);"></div>
+            </div>
+          </div>
+          <div class="hp-numbers" id="my-hp-numbers">???/???</div>
+        </div>
+      </div>
+
+      <!-- POKEMON OVERLAY -->
+      <div id="pokemon-overlay">
+        <div class="moves-popup">
+          <div class="move-left-panel">
+            <div class="move-detail-name" style="font-size:7px;">TROCAR<br>POKÉMON</div>
+            <div class="move-detail-type" style="font-size:6px;margin-top:8px;color:#484848;line-height:1.8;">
+              Escolha qual<br>pokémon enviar.
+            </div>
+          </div>
+          <div class="moves-right-panel pokemon-switch-grid" id="pokemon-right-panel">
+            <!-- populated by JS -->
+          </div>
+        </div>
+        <button class="close-moves-btn" id="close-pokemon-btn">✕</button>
+      </div>
+      <div id="moves-overlay">
+        <div class="moves-popup">
+          <div class="move-left-panel">
+            <div class="move-detail-name" id="move-detail-name">—</div>
+            <div class="move-detail-type" id="move-detail-type"></div>
+            <div class="move-detail-pow" id="move-detail-pow"></div>
+            <div class="move-detail-eff" id="move-detail-eff"></div>
+          </div>
+          <div class="moves-right-panel" id="moves-right-panel">
+            <!-- move buttons injected by JS -->
+          </div>
+        </div>
+        <button class="close-moves-btn" id="close-moves-btn">✕</button>
+      </div>
+    </div>
+
+    <!-- BOTTOM UI -->
+    <div class="battle-bottom">
+      <div class="battle-textbox">
+        <div class="textbox-message" id="textbox-msg">O que fará<br><span id="textbox-creature">???</span>?</div>
+        <div class="textbox-waiting" id="textbox-waiting" style="display:none;">▼ AGUARDANDO...</div>
+      </div>
+      <div class="battle-buttons two-btns">
+        <button class="action-btn fight"   id="btn-fight">⚔ LUTA</button>
+        <button class="action-btn pokemon" id="btn-pokemon">🔄 POKÉMON</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══ END ════════════════════════════════════════════════ -->
+  <div id="screen-end" class="screen">
+    <div class="end-box pixel-box">
+      <span class="end-trophy" id="end-trophy">🏆</span>
+      <div class="end-title" id="end-title">FIM DE JOGO!</div>
+      <div class="end-sub"   id="end-subtitle">Uma batalha épica!</div>
+      <div class="end-btns">
+        <button class="gba-btn gba-btn-red"  id="btn-rematch">🔄 REVANCHE</button>
+        <button class="gba-btn gba-btn-gray" id="btn-menu">🏠 MENU</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- #gba-screen -->
+</div><!-- #gba-shell -->
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/game.js"></script>
+</body>
+</html>

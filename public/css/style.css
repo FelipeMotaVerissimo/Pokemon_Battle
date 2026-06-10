@@ -561,8 +561,8 @@ html, body {
 }
 
 @keyframes enemyIdle {
-  0%,100% { transform: scaleX(-1) translateY(0); }
-  50%     { transform: scaleX(-1) translateY(-5px); }
+  0%,100% { transform: translateY(0); }
+  50%     { transform: translateY(-5px); }
 }
 @keyframes playerIdle {
   0%,100% { transform: translateY(0); }
@@ -1028,110 +1028,94 @@ html, body {
 }
 
 /* ── LUNGE (attacker moves toward opponent) ─────────────── */
-.sprite-player.lunge { animation: lunge-right 0.28s ease-out forwards; }
-.sprite-enemy.lunge  { animation: lunge-left  0.28s ease-out forwards; }
+.sprite-player.lunge { animation: lunge-right 0.55s ease-out forwards; }
+.sprite-enemy.lunge  { animation: lunge-left  0.55s ease-out forwards; }
 
 @keyframes lunge-right {
   0%   { transform: translateX(0); }
-  60%  { transform: translateX(40px); }
+  55%  { transform: translateX(50px); }
   100% { transform: translateX(0); }
 }
 @keyframes lunge-left {
-  0%   { transform: scaleX(-1) translateX(0); }
-  60%  { transform: scaleX(-1) translateX(40px); }
-  100% { transform: scaleX(-1) translateX(0); }
+  0%   { transform: translateX(0); }
+  55%  { transform: translateX(-50px); }
+  100% { transform: translateX(0); }
 }
 
 /* ── SHAKE (hit target) ─────────────────────────────────── */
-.shake-h { animation: shake-horizontal 0.45s ease; }
-.shake-v { animation: shake-vertical   0.45s ease; }
+.shake-h { animation: shake-horizontal 0.75s ease; }
+.shake-v { animation: shake-vertical   0.75s ease; }
 
 @keyframes shake-horizontal {
   0%,100% { transform: translateX(0); }
-  15%     { transform: translateX(-10px); }
-  30%     { transform: translateX(10px); }
-  45%     { transform: translateX(-8px); }
-  60%     { transform: translateX(8px); }
-  75%     { transform: translateX(-4px); }
-  90%     { transform: translateX(4px); }
+  15%     { transform: translateX(-12px); }
+  30%     { transform: translateX(12px); }
+  45%     { transform: translateX(-9px); }
+  60%     { transform: translateX(9px); }
+  75%     { transform: translateX(-5px); }
+  90%     { transform: translateX(5px); }
 }
 @keyframes shake-vertical {
   0%,100% { transform: translateY(0); }
-  15%     { transform: translateY(-8px); }
-  30%     { transform: translateY(8px); }
-  45%     { transform: translateY(-6px); }
-  60%     { transform: translateY(6px); }
-  80%     { transform: translateY(-3px); }
+  15%     { transform: translateY(-10px); }
+  30%     { transform: translateY(10px); }
+  45%     { transform: translateY(-7px); }
+  60%     { transform: translateY(7px); }
+  80%     { transform: translateY(-4px); }
 }
 
-/* enemy idle - keep scaleX(-1) consistent */
-.sprite-enemy { transform: scaleX(-1); }
-.sprite-enemy.shake-h { animation: shake-h-enemy 0.45s ease; }
-.sprite-enemy.shake-v { animation: shake-v-enemy 0.45s ease; }
-
-@keyframes shake-h-enemy {
-  0%,100% { transform: scaleX(-1) translateX(0); }
-  15%     { transform: scaleX(-1) translateX(-10px); }
-  30%     { transform: scaleX(-1) translateX(10px); }
-  45%     { transform: scaleX(-1) translateX(-8px); }
-  60%     { transform: scaleX(-1) translateX(8px); }
-  75%     { transform: scaleX(-1) translateX(-4px); }
-  90%     { transform: scaleX(-1) translateX(4px); }
-}
-@keyframes shake-v-enemy {
-  0%,100% { transform: scaleX(-1) translateY(0); }
-  15%     { transform: scaleX(-1) translateY(-8px); }
-  30%     { transform: scaleX(-1) translateY(8px); }
-  45%     { transform: scaleX(-1) translateY(-6px); }
-  60%     { transform: scaleX(-1) translateY(6px); }
-  80%     { transform: scaleX(-1) translateY(-3px); }
-}
+/* enemy sprite — sem espelhamento, GIF de frente já olha para o jogador */
+.sprite-enemy { transform: none; }
+.sprite-enemy.shake-h { animation: shake-horizontal 0.75s ease; }
+.sprite-enemy.shake-v { animation: shake-vertical   0.75s ease; }
 
 /* ── FLASH (hit overlay) ────────────────────────────────── */
-.flash-red    { animation: flash-anim 0.45s ease; --fc: rgba(255,50,50,0.55); }
-.flash-blue   { animation: flash-anim 0.45s ease; --fc: rgba(79,195,247,0.55); }
-.flash-green  { animation: flash-anim 0.45s ease; --fc: rgba(105,240,174,0.55); }
-.flash-yellow { animation: flash-anim 0.45s ease; --fc: rgba(247,201,72,0.55); }
-.flash-orange { animation: flash-anim 0.45s ease; --fc: rgba(255,102,0,0.55); }
-.flash-purple { animation: flash-anim 0.45s ease; --fc: rgba(206,147,216,0.55); }
-.flash-white  { animation: flash-anim 0.45s ease; --fc: rgba(255,255,255,0.55); }
-.flash-dark   { animation: flash-anim 0.45s ease; --fc: rgba(30,0,60,0.6); }
+.flash-red    { animation: flash-anim 0.75s ease; --fc: rgba(255,50,50,0.55); }
+.flash-blue   { animation: flash-anim 0.75s ease; --fc: rgba(79,195,247,0.55); }
+.flash-green  { animation: flash-anim 0.75s ease; --fc: rgba(105,240,174,0.55); }
+.flash-yellow { animation: flash-anim 0.75s ease; --fc: rgba(247,201,72,0.55); }
+.flash-orange { animation: flash-anim 0.75s ease; --fc: rgba(255,102,0,0.55); }
+.flash-purple { animation: flash-anim 0.75s ease; --fc: rgba(206,147,216,0.55); }
+.flash-white  { animation: flash-anim 0.75s ease; --fc: rgba(255,255,255,0.55); }
+.flash-dark   { animation: flash-anim 0.75s ease; --fc: rgba(30,0,60,0.6); }
 
 @keyframes flash-anim {
   0%,100% { filter: brightness(1); }
-  25%     { filter: brightness(2.5) sepia(1) hue-rotate(0deg) saturate(5); }
-  50%     { filter: brightness(0.6); }
-  75%     { filter: brightness(1.8); }
+  20%     { filter: brightness(2.8) sepia(1) hue-rotate(0deg) saturate(5); }
+  50%     { filter: brightness(0.5); }
+  75%     { filter: brightness(2.0); }
 }
 
 /* ── HEAL PULSE ─────────────────────────────────────────── */
-.pulse-green { animation: pulse-g 0.7s ease; }
+.pulse-green { animation: pulse-g 1.1s ease; }
 @keyframes pulse-g {
   0%,100% { filter: brightness(1); }
-  40%     { filter: brightness(1.6) sepia(1) hue-rotate(80deg) saturate(6); }
+  35%     { filter: brightness(1.8) sepia(1) hue-rotate(80deg) saturate(6); }
+  70%     { filter: brightness(1.2) sepia(0.5) hue-rotate(80deg) saturate(3); }
 }
 
 /* ── FAINT ──────────────────────────────────────────────── */
-.faint-anim { animation: faint 0.8s ease forwards; }
+.faint-anim { animation: faint 1.4s ease forwards; }
 @keyframes faint {
   0%   { opacity: 1; transform: translateY(0); }
-  100% { opacity: 0; transform: translateY(60px); }
+  30%  { opacity: 0.8; transform: translateY(10px); }
+  100% { opacity: 0; transform: translateY(80px); }
 }
 
 /* ── FLOATING PARTICLE ──────────────────────────────────── */
 .battle-particle {
   position: fixed;
   z-index: 9999;
-  font-size: 28px;
+  font-size: 32px;
   pointer-events: none;
   transform: translate(-50%, -50%);
-  animation: particle-up 0.9s ease-out forwards;
+  animation: particle-up 1.4s ease-out forwards;
   text-shadow: 0 2px 8px rgba(0,0,0,0.5);
 }
 @keyframes particle-up {
-  0%   { opacity: 1; transform: translate(-50%,-50%) scale(0.5); }
-  40%  { opacity: 1; transform: translate(-50%,-110%) scale(1.4); }
-  100% { opacity: 0; transform: translate(-50%,-180%) scale(0.8); }
+  0%   { opacity: 1; transform: translate(-50%,-50%) scale(0.4); }
+  35%  { opacity: 1; transform: translate(-50%,-120%) scale(1.6); }
+  100% { opacity: 0; transform: translate(-50%,-220%) scale(0.9); }
 }
 
 /* ── DRAFT SPRITE ───────────────────────────────────────── */

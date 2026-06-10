@@ -130,8 +130,8 @@ function animarAtaque(elAtacante, elAlvo, tipoMovimento, aoImpactar) {
     elAlvo.classList.add(cfg.tremida, cfg.flash);
     aoImpactar && aoImpactar();
     // Remove as classes de animação após terminar
-    setTimeout(() => elAlvo.classList.remove(cfg.tremida, cfg.flash), 500);
-  }, 280);
+    setTimeout(() => elAlvo.classList.remove(cfg.tremida, cfg.flash), 800);
+  }, 500);
 }
 
 // Animação de cura: partícula brilhante + pulso verde
@@ -564,9 +564,9 @@ socket.on("turn_result", ({ logs, state }) => {
     setTimeout(() => {
       reproduzirEntradaLog(entrada, state, estadoAnterior);
       // Após o último log, aguarda um momento e reinicia a interface do turno
-      if (eUltimo) setTimeout(() => resetarInterfaceTurno(state), 900);
+      if (eUltimo) setTimeout(() => resetarInterfaceTurno(state), 1400);
     }, atraso);
-    atraso += 1100; // intervalo entre cada mensagem do log
+    atraso += 1800; // intervalo entre cada mensagem do log
   });
 });
 
